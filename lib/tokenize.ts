@@ -14,16 +14,9 @@ export type Word = {
    * matching impossible; gap-script is cheaper than mismatch).
    */
   kind: WordKind;
-  /**
-   * True if this token's original text ends with sentence-final
-   * punctuation. Used to cap the predicted-cursor lookahead so scroll
-   * doesn't overshoot at natural pauses between sentences.
-   */
-  endsSentence: boolean;
 };
 
 const TOKEN_PATTERN = /\[[^\]]+\]|\S+/g;
-const SENTENCE_END = /[.!?]["')\]]?$/;
 
 /**
  * Splits a script into Word tokens. Bracketed cues like [pause] are
@@ -45,7 +38,6 @@ export function tokenize(script: string): Word[] {
       phoneticKey: isDirection ? "" : phoneticKey(text),
       index: result.length,
       kind: isDirection ? "direction" : "word",
-      endsSentence: !isDirection && SENTENCE_END.test(text),
     });
   }
   return result;

@@ -55,22 +55,4 @@ describe("tokenize", () => {
     expect(direction.normalized).toBe("");
     expect(direction.phoneticKey).toBe("");
   });
-
-  it("flags sentence-ending tokens", () => {
-    const words = tokenize("hello world. another sentence! a question?");
-    expect(words.map((w) => w.endsSentence)).toEqual([
-      false,
-      true,
-      false,
-      true,
-      false,
-      true,
-    ]);
-  });
-
-  it("treats direction tokens as non-sentence-ending", () => {
-    const [, direction] = tokenize("hello [pause.] world");
-    expect(direction.kind).toBe("direction");
-    expect(direction.endsSentence).toBe(false);
-  });
 });
