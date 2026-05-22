@@ -174,7 +174,12 @@ export function Teleprompter({ script, onBack }: Props) {
 
       <StatusBadge status={status} error={error} />
 
-      <div className="flex flex-1 items-center justify-center px-4 sm:px-8">
+      {/* Vertical anchor at the top, not the middle. On a laptop the
+          webcam sits above the screen, so pinning the reading surface
+          near the top of the viewport keeps the reader's eyes close
+          to the camera. pt-20 / pt-24 clears the absolute-positioned
+          back button and status badge sitting at top-6. */}
+      <div className="flex flex-1 items-start justify-center px-4 pt-20 sm:px-8 sm:pt-24">
         <div className="relative w-full max-w-5xl">
           <div
             ref={containerRef}
