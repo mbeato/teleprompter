@@ -7,19 +7,10 @@ type Props = {
   onSubmit: (script: string) => void;
 };
 
-const SAMPLE_SCRIPT =
-  "The lighthouse stood at the edge of the cliff, weathered by a hundred years of storms. " +
-  "Every night the keeper climbed the spiral stairs to light the lamp. " +
-  "He had done this for thirty years without missing a single night.\n\n" +
-  "On a cold evening in November, a ship appeared on the horizon. " +
-  "Its sails were torn and its hull rode low in the water. " +
-  "The keeper watched through his telescope as the crew struggled against the wind.\n\n" +
-  "He lit the lamp earlier than usual that night. " +
-  "The beam swept across the dark water, cutting through the rain. " +
-  "Slowly, the ship turned toward the safety of the harbor.\n\n" +
-  "By morning the storm had passed. " +
-  "The captain came ashore to thank the keeper, but the old man only smiled and said it was nothing. " +
-  "He had simply done his job, the way he always did.";
+const SAMPLE_SCRIPT = "The river was wide and slow that afternoon, brown with silt from the rains upstream. Daniel untied the canoe and pushed off without checking his watch. He had three hours before sunset, maybe two before the wind shifted. The current carried him past the cypress grove, beyond an abandoned dock where his grandfather used to fish, and out toward the wider channel. He thought about what to tell his sister when he got home. The lawyer had been clear: sell the land or watch it slip into a tax auction. Neither option felt right. He let the paddle rest across his knees and listened to the cicadas instead. A heron lifted out of the reeds, slow and unhurried, and circled once before drifting downstream. He watched the bird go, then dipped his oar and turned the boat for shore.";
+
+// Repeated bigrams ("the keeper" x3, "the ship" x2, "the lamp" x2) exercise the alignment positional-bias guard during manual smoke runs.
+const STRESS_SCRIPT = "The keeper climbed the spiral stairs before dawn, lantern in hand. The lamp at the top had burned low overnight, and the keeper knew a ship was due past the headland by first light. He trimmed the wick, refilled the oil, and watched the lamp flare back to a steady glow. Out on the water, the ship rounded the point exactly when he expected, her sails dark against the gray sea. The keeper waited until she was safely past the rocks, then descended again. By the time the second ship appeared on the horizon, the keeper had already eaten breakfast and was back beside the lamp, ready for another long day.";
 
 export function ScriptInput({ onSubmit }: Props) {
   const [text, setText] = useState("");
@@ -53,6 +44,13 @@ export function ScriptInput({ onSubmit }: Props) {
             className="text-sm text-neutral-400 underline-offset-4 hover:text-neutral-200 hover:underline"
           >
             load sample script
+          </button>
+          <button
+            type="button"
+            onClick={() => setText(STRESS_SCRIPT)}
+            className="text-sm text-neutral-400 underline-offset-4 hover:text-neutral-200 hover:underline"
+          >
+            load stress test
           </button>
           <button
             type="button"
