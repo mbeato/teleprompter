@@ -194,7 +194,7 @@ export function Teleprompter({ script, onBack }: Props) {
             // Was 2.5/3.25/4/5rem (mobile wrapped to 2 lines, breaking
             // scroll math); 1.5rem still clipped 5-word rows on 320px
             // viewports. sm: and up unchanged.
-            className="overflow-hidden text-[1.25rem] font-semibold leading-[1.25] tracking-tight text-neutral-100 sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.75rem]"
+            className="overflow-hidden text-center text-[1.25rem] font-semibold leading-[1.25] tracking-tight text-neutral-100 sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.75rem]"
             style={{
               height: `calc(${VISIBLE_LINES} * 1.25em)`,
               // Top edge stays opaque so the current word (line 1) reads
