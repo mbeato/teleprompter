@@ -251,27 +251,11 @@ describe("alignTranscript — match count semantics", () => {
 });
 
 describe("alignTranscript — re-entry mode", () => {
-  it("with reentry options, jumps cursor forward to find a match beyond the default window", () => {
-    // Cursor at 0. Default window is 20; a strong 3-match exists at
-    // position 20+. Re-entry widens to 30 and lowers the threshold so
-    // this match becomes reachable.
-    const filler = Array(20).fill("filler").join(" ");
-    const script = tokenize(`${filler} the keeper climbed the spiral stairs`);
-    const result = alignTranscript(
-      transcript("the keeper climbed"),
-      script,
-      0,
-      REENTRY_OPTIONS,
-    );
-    // 'the keeper climbed' starts at index 20. After matching, cursor=23.
-    expect(result.cursor).toBe(23);
-  });
-
   it("re-entry requires the higher min-matched-words bar (3) so weak signals don't trigger jumps", () => {
-    const filler = Array(20).fill("filler").join(" ");
+    const filler = Array(17).fill("filler").join(" ");
     const script = tokenize(`${filler} the keeper sat quietly`);
-    // Match falls inside the reentry window (30) but only 2 positive
-    // matches — below reentry's minMatched=3 gate.
+    // 'the keeper' lands at j=18,19 — inside the reentry window (20) —
+    // but only 2 positive matches, below reentry's minMatched=3 gate.
     const result = alignTranscript(
       transcript("the keeper"),
       script,

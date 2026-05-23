@@ -44,17 +44,18 @@ export const DEFAULT_OPTIONS: AlignOptions = {
 };
 
 export const REENTRY_OPTIONS: AlignOptions = {
-  // Visible-plus-one-row. Re-entry recovers from "I lost my place by a line or
-  // two" — not "I jumped to a different page." If the reader is more than
-  // ~one row past visible content, holding the cursor and waiting for them to
-  // re-anchor is better UX than chasing a guess across the whole script.
-  windowSize: 30,
+  // Same window as default. The reader can only ever be saying words they
+  // can see — anything past the visible surface would have to come from
+  // memory or a separate reference, which is not the failure mode this app
+  // needs to recover from. Re-entry instead loosens the *matching policy*:
+  // lower confidence floor, cheaper to skip script words, weaker positional
+  // bias — but with a stricter min-matched count so the looser policy can't
+  // commit on a coincidental two-word hit.
+  windowSize: 20,
   threshold: 0.4,
   minMatchedWords: 3,
   gapScript: -0.5,
   gapTranscript: -0.5,
-  // Weaker bias in re-entry — its job is to recover modest forward jumps,
-  // so we lean less on "stay near cursor."
   positionalBias: 0.02,
 };
 

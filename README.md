@@ -57,10 +57,14 @@ mic → MediaRecorder (WebM/Opus, 50ms chunks)
 The interesting bits live in three files:
 
 - **`lib/alignment.ts`** — pure-function Smith-Waterman local DP between the
-  last ~12 transcript tokens and a forward window of the script (20 words in
-  default mode — exactly the visible reading surface — and 30 in re-entry).
-  Per-cell positional bias keeps the cursor anchored near the read position so
-  a coincidental phrase repeat further down the script can't pull it away.
+  last ~12 transcript tokens and a 20-word forward window of the script
+  (exactly the visible reading surface — the reader can only ever be saying
+  words they can see). Re-entry mode keeps the same window but loosens the
+  matching policy: lower confidence floor, cheaper script-word skips, weaker
+  positional bias, with a stricter min-matched count so the looser policy
+  can't commit on a coincidental two-word hit. Per-cell positional bias keeps
+  the cursor anchored near the read position so a coincidental phrase repeat
+  further down the script can't pull it away.
 - **`lib/deepgram-client.ts`** — Deepgram WebSocket wrapper. Mints short-lived
   access tokens server-side (so the API key never ships to the browser),
   rotates sockets transparently on TTL expiry, spawns a fresh `MediaRecorder`
