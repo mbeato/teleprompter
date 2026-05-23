@@ -30,7 +30,12 @@ export type AlignOptions = {
 };
 
 export const DEFAULT_OPTIONS: AlignOptions = {
-  windowSize: 30,
+  // Matches the visible reading surface exactly: VISIBLE_LINES × WORDS_PER_LINE
+  // = 4 × 5 = 20 words on screen. The user is by definition reading words that
+  // are visible to them, so anything farther than this isn't a candidate match.
+  // Tighter window also means coincidental phrase-repeats further down the
+  // script never enter the DP grid in the first place.
+  windowSize: 20,
   threshold: 0.5,
   minMatchedWords: 2,
   gapScript: -1,
@@ -39,12 +44,16 @@ export const DEFAULT_OPTIONS: AlignOptions = {
 };
 
 export const REENTRY_OPTIONS: AlignOptions = {
-  windowSize: 100,
+  // Visible-plus-one-row. Re-entry recovers from "I lost my place by a line or
+  // two" — not "I jumped to a different page." If the reader is more than
+  // ~one row past visible content, holding the cursor and waiting for them to
+  // re-anchor is better UX than chasing a guess across the whole script.
+  windowSize: 30,
   threshold: 0.4,
   minMatchedWords: 3,
   gapScript: -0.5,
   gapTranscript: -0.5,
-  // Weaker bias in re-entry — its job is to recover larger forward jumps,
+  // Weaker bias in re-entry — its job is to recover modest forward jumps,
   // so we lean less on "stay near cursor."
   positionalBias: 0.02,
 };

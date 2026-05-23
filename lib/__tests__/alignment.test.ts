@@ -251,11 +251,11 @@ describe("alignTranscript — match count semantics", () => {
 });
 
 describe("alignTranscript — re-entry mode", () => {
-  it("with reentry options, jumps cursor forward to find a match further ahead", () => {
-    // Cursor at 0. Real position is ~30 words ahead. Default window is
-    // 30, but a strong 3-match exists at position 35+. Re-entry widens
-    // to 100 and lowers the threshold.
-    const filler = Array(30).fill("filler").join(" ");
+  it("with reentry options, jumps cursor forward to find a match beyond the default window", () => {
+    // Cursor at 0. Default window is 20; a strong 3-match exists at
+    // position 20+. Re-entry widens to 30 and lowers the threshold so
+    // this match becomes reachable.
+    const filler = Array(20).fill("filler").join(" ");
     const script = tokenize(`${filler} the keeper climbed the spiral stairs`);
     const result = alignTranscript(
       transcript("the keeper climbed"),
@@ -263,14 +263,15 @@ describe("alignTranscript — re-entry mode", () => {
       0,
       REENTRY_OPTIONS,
     );
-    // 'the keeper climbed' starts at index 30. After matching, cursor=33.
-    expect(result.cursor).toBe(33);
+    // 'the keeper climbed' starts at index 20. After matching, cursor=23.
+    expect(result.cursor).toBe(23);
   });
 
   it("re-entry requires the higher min-matched-words bar (3) so weak signals don't trigger jumps", () => {
-    const filler = Array(30).fill("filler").join(" ");
+    const filler = Array(20).fill("filler").join(" ");
     const script = tokenize(`${filler} the keeper sat quietly`);
-    // Only 'the keeper' — that's 2 positive matches, below reentry min=3.
+    // Match falls inside the reentry window (30) but only 2 positive
+    // matches — below reentry's minMatched=3 gate.
     const result = alignTranscript(
       transcript("the keeper"),
       script,
